@@ -25,6 +25,8 @@ if [ ! -f /var/www/html/wp-config.php ]; then
         --dbpass="$db_password" \
         --dbhost=mariadb:3306 \
         --skip-check
+else
+    wp_run config set DB_PASSWORD "$db_password" --type=constant --quiet
 fi
 
 ready=0

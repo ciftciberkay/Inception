@@ -21,3 +21,7 @@ if [ ! -s secrets/tls.key ] || [ ! -s secrets/tls.crt ]; then
 fi
 chmod 0600 secrets/*.txt secrets/tls.key
 chmod 0644 secrets/tls.crt
+if [ "$(id -u)" -eq 0 ] && [ "$(id -gn "$LOGIN" 2>/dev/null)" = "$LOGIN" ]; then
+    chgrp "$LOGIN" secrets
+    chmod 0750 secrets
+fi
