@@ -7,6 +7,7 @@ cd "$repo_root"
 
 umask 077
 mkdir -p secrets
+chmod 0700 secrets
 for secret in db_password db_root_password wp_admin_password wp_user_password; do
     if [ ! -s "secrets/$secret.txt" ]; then
         openssl rand -hex 24 > "secrets/$secret.txt"
@@ -19,9 +20,11 @@ if [ ! -s secrets/tls.key ] || [ ! -s secrets/tls.crt ]; then
         -subj "/CN=$DOMAIN_NAME" \
         -addext "subjectAltName=DNS:$DOMAIN_NAME"
 fi
-chmod 0600 secrets/*.txt secrets/tls.key
+chmod 0600 secrets/db_password.txt secrets/db_root_password.txt \
+    secrets/wp_admin_password.txt secrets/wp_user_password.txt secrets/tls.key
 chmod 0644 secrets/tls.crt
-if [ "$(id -u)" -eq 0 ] && [ "$(id -gn "$LOGIN" 2>/dev/null)" = "$LOGIN" ]; then
-    chgrp "$LOGIN" secrets
-    chmod 0750 secrets
+if [ "$(id -u)" -eq 0 ]; then
+    owner_group=$(id -gn "$LOGIN")
+    chown "$LOGIN:$owner_group" secrets secrets/db_password.txt secrets/db_root_password.txt \
+        secrets/wp_admin_password.txt secrets/wp_user_password.txt secrets/tls.key secrets/tls.crt
 fi

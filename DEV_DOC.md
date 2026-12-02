@@ -42,7 +42,7 @@ make
 make ps
 ```
 
-`srcs/.env` contains nonsecret configuration. `make setup` generates missing passwords and the local TLS certificate in `secrets/`. Both `make build` and `make` run this setup. The default build uses the project Dockerfiles. Compose starts those local images and waits for service health.
+`make` copies `srcs/.env.example` to `srcs/.env` if the local file is missing. Edit the local file to change nonsecret settings before the first launch. `make setup` generates missing passwords and the local TLS certificate in `secrets/`. Both `make build` and `make` run this setup. The default build uses the project Dockerfiles. Compose starts those local images and waits for service health.
 
 Use `make logs` to inspect startup, `make restart` to restart services, and `make down` to stop them. Run Compose directly from the same directory when needed.
 
@@ -62,9 +62,20 @@ Open the HTTPS site and confirm that HTTP on port 80 is closed. Check the certif
 
 ```sh
 curl --cacert secrets/tls.crt --tlsv1.2 --tls-max 1.2 https://beciftci.42.fr/
-curl --cacert secrets/tls.crt --tlsv1.3 https://beciftci.42.fr/
+curl --cacert secrets/tls.crt --tlsv1.3 --tls-max 1.3 https://beciftci.42.fr/
 ```
 
 Comment on a post as `reader`. Edit a page as `siteowner`. Reboot the VM, run `make`, and check that both changes are visible. Approve the comment in the dashboard if moderation is enabled.
 
-For a PHP-FPM port change, update the listener in the WordPress Dockerfile, the WordPress health check in Compose, and `fastcgi_pass` in NGINX. Run `make down`, then `make` and check HTTPS. For MariaDB, update `--port` in its startup script, the Compose health check, the WordPress startup script, and the existing WordPress `DB_HOST` setting. For an NGINX public port change, update the listener, published port, and WordPress site URLs. Restore the default configuration after the exercise.
+For a PHP-FPM port change, update the listener in the WordPress Dockerfile, the WordPress health check in Compose, and `fastcgi_pass` in NGINX. For MariaDB, update `--port` in its startup script, `-P` in its Compose health check, and `db_port` in the WordPress startup script.
+
+For an HTTPS port change to 8443, edit the NGINX mapping in Compose to `"8443:443"`. Rebuild the stack and update the site URLs in the existing WordPress installation.
+
+```sh
+make down
+make
+docker exec wordpress wp --allow-root option update home https://beciftci.42.fr:8443
+docker exec wordpress wp --allow-root option update siteurl https://beciftci.42.fr:8443
+```
+
+For the internal port changes, run `make down` and `make`. Open the site and check the affected service. For HTTPS, use the new port in the URL. After the exercise, restore the original configuration and reset both URLs to `https://beciftci.42.fr` if you changed them.

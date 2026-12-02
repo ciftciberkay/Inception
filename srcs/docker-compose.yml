@@ -15,7 +15,12 @@ services:
     networks:
       - inception
     healthcheck:
-      test: ["CMD-SHELL", "mariadb-admin ping -h 127.0.0.1 --silent"]
+      test:
+        - CMD-SHELL
+        - >-
+          MYSQL_PWD="$$(cat /run/secrets/db_password)"
+          mariadb --protocol=tcp -h 127.0.0.1 -P 3306 -u "$$MYSQL_USER"
+          "$$MYSQL_DATABASE" -e 'SELECT 1' >/dev/null
       interval: 10s
       timeout: 5s
       retries: 10
