@@ -40,5 +40,3 @@ The root Makefile runs `srcs/docker-compose.yml`. The service directories under 
 - [NGINX documentation](https://nginx.org/en/docs/)
 - [WP-CLI handbook](https://make.wordpress.org/cli/handbook/)
 - [MariaDB documentation](https://mariadb.com/docs/)
-
-AI assisted with planning, Docker configuration, startup scripts, and documentation.
