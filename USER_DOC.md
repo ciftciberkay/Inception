@@ -29,4 +29,4 @@ The first `make` creates the following local password files in `secrets/`. Keep 
 | MariaDB application account `wp_app` | `db_password.txt` |
 | MariaDB administrator `root` | `db_root_password.txt` |
 
-Change a WordPress password under **Users** in the administration panel. Update the corresponding local file afterward. Editing the file alone leaves the existing account password unchanged. Keep the database passwords for the active installation. Rotating the application password also requires updating WordPress's saved database configuration.
+Change a WordPress password under **Users** in the administration panel. Update the corresponding local file afterward. Editing the file alone leaves the existing account password unchanged. Keep a private backup of the local secret files. If a WordPress password file is lost, reset that account password through WordPress before saving the replacement locally. To rotate a MariaDB password, replace its secret with a hexadecimal value and run `make restart`. MariaDB applies the new passwords and WordPress updates its database configuration on startup.

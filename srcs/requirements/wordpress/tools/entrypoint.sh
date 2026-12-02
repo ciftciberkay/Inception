@@ -8,6 +8,7 @@ for secret in db_password wp_admin_password wp_user_password; do
     test -s "/run/secrets/$secret" || { echo "Missing secret: $secret" >&2; exit 1; }
 done
 db_password=$(cat /run/secrets/db_password)
+db_port=3306
 
 if [ ! -f /var/www/html/wp-load.php ]; then
     cp -a /usr/src/wordpress/. /var/www/html/
@@ -23,22 +24,22 @@ if [ ! -f /var/www/html/wp-config.php ]; then
         --dbname="$MYSQL_DATABASE" \
         --dbuser="$MYSQL_USER" \
         --dbpass="$db_password" \
-        --dbhost=mariadb:3306 \
+        --dbhost="mariadb:$db_port" \
         --skip-check
+else
+    wp_run config set DB_HOST "mariadb:$db_port" --type=constant --quiet
+    wp_run config set DB_PASSWORD "$db_password" --type=constant --quiet
 fi
 
-ready=0
-for attempt in $(seq 1 30); do
-    if DB_PASSWORD="$db_password" php -r '
-        $db = @new mysqli("mariadb", getenv("MYSQL_USER"), getenv("DB_PASSWORD"), getenv("MYSQL_DATABASE"), 3306);
+attempt=0
+until DB_PORT="$db_port" DB_PASSWORD="$db_password" php -r '
+        $db = @new mysqli("mariadb", getenv("MYSQL_USER"), getenv("DB_PASSWORD"), getenv("MYSQL_DATABASE"), (int) getenv("DB_PORT"));
         exit($db->connect_errno ? 1 : 0);
-    ' >/dev/null 2>&1; then
-        ready=1
-        break
-    fi
+    ' >/dev/null 2>&1; do
+    attempt=$((attempt + 1))
+    [ "$attempt" -lt 30 ] || { echo 'WordPress database timed out' >&2; exit 1; }
     sleep 2
 done
-[ "$ready" -eq 1 ] || { echo 'WordPress database timed out' >&2; exit 1; }
 
 if ! wp_run core is-installed --quiet; then
     wp_run core install \
