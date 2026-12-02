@@ -40,3 +40,5 @@ The root Makefile runs `srcs/docker-compose.yml`. The service directories under 
 - [NGINX documentation](https://nginx.org/en/docs/)
 - [WP-CLI handbook](https://make.wordpress.org/cli/handbook/)
 - [MariaDB documentation](https://mariadb.com/docs/)
+
+I used AI to help plan the project, clarify technical terms, and understand how to use Docker, Docker Compose, NGINX, and WordPress. I also used it to review and refine the Docker configuration and startup scripts, and to learn how to change the WordPress administrator password.
