@@ -49,9 +49,15 @@ if ! wp_run core is-installed --quiet; then
         --admin_password="$(cat /run/secrets/wp_admin_password)" \
         --admin_email="$WP_ADMIN_EMAIL" \
         --skip-email
+else
+    wp_run user update "$WP_ADMIN_USER" \
+        --user_pass="$(cat /run/secrets/wp_admin_password)"
 fi
 
-if ! wp_run user get "$WP_USER" --field=ID >/dev/null 2>&1; then
+if wp_run user get "$WP_USER" --field=ID >/dev/null 2>&1; then
+    wp_run user update "$WP_USER" \
+        --user_pass="$(cat /run/secrets/wp_user_password)"
+else
     wp_run user create "$WP_USER" "$WP_USER_EMAIL" \
         --role=subscriber \
         --user_pass="$(cat /run/secrets/wp_user_password)"

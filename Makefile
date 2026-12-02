@@ -19,7 +19,7 @@ build: check setup
 	$(COMPOSE) build
 
 up: build
-	$(COMPOSE) up -d --wait --no-build --pull never
+	$(COMPOSE) up -d --wait --force-recreate --no-build --pull never
 
 down:
 	$(COMPOSE) down

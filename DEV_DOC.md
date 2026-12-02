@@ -42,7 +42,7 @@ make
 make ps
 ```
 
-`make` copies `srcs/.env.example` to `srcs/.env` if the local file is missing. Edit the local file to change nonsecret settings before the first launch. `make setup` generates missing passwords and the local TLS certificate in `secrets/`. Both `make build` and `make` run this setup. The default build uses the project Dockerfiles. Compose starts those local images and waits for service health.
+`make` copies `srcs/.env.example` to `srcs/.env` if the local file is missing. Edit the local file to change nonsecret settings before the first launch. `make setup` generates missing passwords and the local TLS certificate in `secrets/`. Both `make build` and `make` run this setup. Each `make` recreates the containers so MariaDB and WordPress apply current secret values, including when the files were regenerated. The default build uses the project Dockerfiles. Compose waits for service health.
 
 Use `make logs` to inspect startup, `make restart` to restart services, and `make down` to stop them. Run Compose directly from the same directory when needed.
 

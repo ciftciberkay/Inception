@@ -20,7 +20,7 @@ Open `https://beciftci.42.fr/` for the site and `https://beciftci.42.fr/wp-admin
 
 ## Credentials
 
-The first `make` creates the following local password files in `secrets/`. Keep them private and outside Git.
+Each `make` creates any missing password files in `secrets/`. On startup, the stack applies these passwords to MariaDB and both WordPress accounts. Keep the files private and outside Git.
 
 | Account | Password file |
 | --- | --- |
@@ -29,4 +29,4 @@ The first `make` creates the following local password files in `secrets/`. Keep 
 | MariaDB application account `wp_app` | `db_password.txt` |
 | MariaDB administrator `root` | `db_root_password.txt` |
 
-Change a WordPress password under **Users** in the administration panel. Update the corresponding local file afterward. Editing the file alone leaves the existing account password unchanged. Keep a private backup of the local secret files. If a WordPress password file is lost, reset that account password through WordPress before saving the replacement locally. To rotate a MariaDB password, replace its secret with a hexadecimal value and run `make restart`. MariaDB applies the new passwords and WordPress updates its database configuration on startup.
+To change an account password, update its local file in `secrets/` and run `make`. The files are authoritative, so a password changed only in WordPress will return to the file value on the next `make`. Back up the secret files if you want to retain the same passwords after deleting `secrets/`. If files are missing, `make` generates new passwords and applies them to the existing database.
