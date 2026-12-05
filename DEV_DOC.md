@@ -35,14 +35,15 @@ In the VM, add this line to `/etc/hosts` using `sudoedit /etc/hosts`.
 
 ## Build and operate
 
-Clone the submission repository into an empty directory inside the VM. Run these commands from the repository root.
+Keep your `.env` outside the repository. Transfer it to the VM before evaluation, for example to `~/InceptionAyar/.env`. Clone the submission repository, then copy the file into the clone from its root directory.
 
 ```sh
+cp ~/InceptionAyar/.env srcs/.env
 make
 make ps
 ```
 
-`make` copies `srcs/.env.example` to `srcs/.env` if the local file is missing. Edit the local file to change nonsecret settings before the first launch. `make setup` generates missing passwords and the local TLS certificate in `secrets/`. Both `make build` and `make` run this setup. Each `make` recreates the containers so MariaDB and WordPress apply current secret values, including when the files were regenerated. The default build uses the project Dockerfiles. Compose waits for service health.
+`make` requires a readable, nonempty `srcs/.env`. Edit the local file to change nonsecret settings before the first launch. `make setup` generates missing passwords and the local TLS certificate in `secrets/`. Both `make build` and `make` run this setup. Each `make` recreates the containers so MariaDB and WordPress apply current secret values, including when the files were regenerated. The default build uses the project Dockerfiles. Compose waits for service health.
 
 Use `make logs` to inspect startup, `make restart` to restart services, and `make down` to stop them. Run Compose directly from the same directory when needed.
 

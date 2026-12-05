@@ -8,7 +8,7 @@ Inception runs a WordPress site in a Linux virtual machine. Docker Compose conne
 
 ## Instructions
 
-Set up Docker, the data directory, and the local domain inside a Linux VM. [DEV_DOC.md](./DEV_DOC.md) has the exact paths and commands.
+Set up Docker, the data directory, and the local domain inside a Linux VM. Copy your local `.env` into the clone as `srcs/.env` before starting. [DEV_DOC.md](./DEV_DOC.md) has the exact paths and commands.
 
 From the repository root inside that VM, run:
 

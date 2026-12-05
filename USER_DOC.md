@@ -6,7 +6,7 @@ NGINX serves the site over HTTPS. WordPress manages pages, posts, and users. Mar
 
 ## Start, stop, and check
 
-Run these commands from the repository root inside the VM.
+Copy your local `.env` into the clone as `srcs/.env`. Run these commands from the repository root inside the VM.
 
 | Command | Action |
 | --- | --- |
