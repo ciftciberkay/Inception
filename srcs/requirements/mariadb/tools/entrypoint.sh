@@ -7,7 +7,7 @@ case "$MYSQL_USER" in *[!a-zA-Z0-9_]*|'') echo 'Invalid MYSQL_USER' >&2; exit 1 
 read_secret() {
     test -s "$1" || { echo "Missing secret: $1" >&2; exit 1; }
     value=$(cat "$1")
-    case "$value" in *[!a-fA-F0-9]*|'') echo "Secret must be hexadecimal: $1" >&2; exit 1 ;; esac
+    case "$value" in *[!a-zA-Z0-9]*|'') echo "Secret must contain only letters and digits: $1" >&2; exit 1 ;; esac
     printf '%s' "$value"
 }
 

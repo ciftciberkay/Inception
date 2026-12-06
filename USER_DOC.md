@@ -20,7 +20,7 @@ Open `https://beciftci.42.fr/` for the site and `https://beciftci.42.fr/wp-admin
 
 ## Credentials
 
-Each `make` creates any missing password files in `secrets/`. On startup, the stack applies these passwords to MariaDB and both WordPress accounts. Keep the files private and outside Git.
+Each `make` creates any missing password files in `secrets/`. Generated passwords contain eight characters and include letters and digits. On startup, the stack applies these passwords to MariaDB and both WordPress accounts. Keep the files private and outside Git.
 
 | Account | Password file |
 | --- | --- |
